@@ -14,27 +14,126 @@
 <body>
 
   <!-- =========================================================
-       상단 바 : 책 제목 + 오른쪽 기능 버튼(목차, 전체화면)
+       상단 고정 툴바 (Header) : 좌측 로고 / 중앙 페이지 이동 / 우측 유틸리티 8종
        ========================================================= -->
   <header class="topbar">
-    <!-- ✏️ 화면 왼쪽 위에 보이는 책 제목입니다. -->
-    <h1 class="book-title">2026 청년방송국 활동집</h1>
+    <!-- 1) 좌측 영역 : 센터 로고 -->
+    <div class="header-left">
+      <a href="https://www.gj-youth.or.kr" target="_blank" rel="noopener noreferrer" class="brand-logo" title="광주시 청년지원센터 홈페이지 열기">
+        <img src="./logo.png" alt="광주시 청년지원센터 더 누림 플랫폼" />
+      </a>
+    </div>
 
-    <div class="topbar-tools">
-      <button type="button" class="tool-btn" id="btnThumbs" title="목차(전체 페이지 보기)">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+    <!-- 2) 중앙 영역 : [처음, 이전] [현재 / 전체 페이지] [다음, 마지막] -->
+    <div class="header-center">
+      <div class="nav-arrows">
+        <button type="button" class="nav-btn" id="btnFirst" title="첫 페이지" aria-label="첫 페이지">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="nav-btn" id="btnPrev" title="이전 페이지" aria-label="이전 페이지">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+      </div>
+
+      <form class="page-indicator" id="pageForm" autocomplete="off">
+        <input type="text" inputmode="numeric" id="pageInput" aria-label="현재 페이지" />
+        <span class="divider">/</span>
+        <span id="pageTotal">0</span>
+      </form>
+
+      <div class="nav-arrows">
+        <button type="button" class="nav-btn" id="btnNext" title="다음 페이지" aria-label="다음 페이지">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="nav-btn" id="btnLast" title="마지막 페이지" aria-label="마지막 페이지">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3) 우측 영역 : 유틸리티 기능 아이콘 8개 -->
+    <div class="header-right">
+      <button type="button" class="util-btn" id="btnToc" title="목차 열기" aria-expanded="false" aria-controls="tocPanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10"/>
+        </svg>
         <span>목차</span>
       </button>
-      <button type="button" class="tool-btn" id="btnFullscreen" title="전체화면">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+
+      <button type="button" class="util-btn" id="btnThumbs" title="전체 페이지 탐색">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="4" height="4" rx="0.8"/>
+          <rect x="10" y="3.5" width="4" height="4" rx="0.8"/>
+          <rect x="16.5" y="3.5" width="4" height="4" rx="0.8"/>
+          <rect x="3.5" y="10" width="4" height="4" rx="0.8"/>
+          <rect x="10" y="10" width="4" height="4" rx="0.8"/>
+          <rect x="16.5" y="10" width="4" height="4" rx="0.8"/>
+          <rect x="3.5" y="16.5" width="4" height="4" rx="0.8"/>
+          <rect x="10" y="16.5" width="4" height="4" rx="0.8"/>
+          <rect x="16.5" y="16.5" width="4" height="4" rx="0.8"/>
+        </svg>
+        <span>탐색</span>
+      </button>
+
+      <button type="button" class="util-btn" id="btnPrint" title="인쇄">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 9V4h12v5"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="6" rx="1"/>
+        </svg>
+        <span>인쇄</span>
+      </button>
+
+      <button type="button" class="util-btn" id="btnZoom" title="확대/축소" aria-pressed="false">
+        <svg class="icon-zoom-in" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+        </svg>
+        <svg class="icon-zoom-out" viewBox="0 0 24 24" aria-hidden="true" hidden>
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M21 21l-4.35-4.35M8 11h6"/>
+        </svg>
+        <span id="zoomLabel">확대</span>
+      </button>
+
+      <button type="button" class="util-btn" id="btnAutoplay" title="자동넘김 시작/일시정지" aria-pressed="false">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4"/>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden>
+          <rect x="6" y="4" width="4" height="16" rx="1"/>
+          <rect x="14" y="4" width="4" height="16" rx="1"/>
+        </svg>
+        <span id="autoplayLabel">자동넘김</span>
+      </button>
+
+      <button type="button" class="util-btn" id="btnHelp" title="사용 도움말">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M9.4 9.3a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.2-2.6 3.8"/>
+          <circle cx="12" cy="17.2" r="0.6" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>도움말</span>
+      </button>
+
+      <button type="button" class="util-btn" id="btnFullscreen" title="전체화면 전환" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+        </svg>
         <span>전체화면</span>
+      </button>
+
+      <button type="button" class="util-btn" id="btnClose" title="창 닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+        <span>닫기</span>
       </button>
     </div>
   </header>
 
   <!-- =========================================================
-       가운데 : 책이 표시되는 영역
-       (페이지는 script.js 가 자동으로 만들어 넣습니다. 여기서 직접 수정할 필요 없음!)
+       가운데 : 책이 표시되는 메인 뷰어 영역
        ========================================================= -->
   <main class="stage" id="stage">
     <!-- 왼쪽 큰 화살표 (이전 페이지) -->
@@ -42,15 +141,27 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
     </button>
 
-    <!-- 책이 그려지는 곳 -->
-    <div class="book-holder">
-      <div id="book"></div>
+    <!-- 확대/축소 및 책+사이드탭 동기화 컨테이너 -->
+    <div class="book-scene" id="bookScene">
+      <!-- 책 바깥 테두리 입체 그림자 레이어 -->
+      <div class="book-backdrop" id="bookBackdrop" aria-hidden="true"></div>
+
+      <!-- 책 오른쪽 바깥에 붙는 파스텔톤 사이드 인덱스 탭 (script.js 가 자동 생성) -->
+      <nav class="index-tabs" id="indexTabs" aria-label="챕터 바로가기" hidden></nav>
+
+      <!-- 책이 그려지는 곳 -->
+      <div class="book-holder">
+        <div id="book"></div>
+      </div>
     </div>
 
     <!-- 오른쪽 큰 화살표 (다음 페이지) -->
     <button type="button" class="side-arrow side-arrow--next" id="sideNext" aria-label="다음 페이지">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
     </button>
+
+    <!-- 확대 모드 안내 뱃지 -->
+    <div class="zoom-hint" id="zoomHint" hidden>드래그하여 이동 · ESC 또는 확대 버튼으로 원래 크기</div>
 
     <!-- 이미지 불러오는 동안 보이는 로딩 표시 -->
     <div class="loader" id="loader">
@@ -60,42 +171,74 @@
   </main>
 
   <!-- =========================================================
-       하단 컨트롤러 : 처음 / 이전 / 페이지번호 / 다음 / 마지막
+       목차 슬라이드 패널 : 상단 '목차' 버튼 클릭 시 열림
        ========================================================= -->
-  <footer class="controller">
-    <button type="button" class="ctrl-btn" id="btnFirst" title="처음 페이지">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-7 7 7 7"/></svg>
-    </button>
-    <button type="button" class="ctrl-btn" id="btnPrev" title="이전 페이지">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-
-    <!-- 페이지 번호 표시. 숫자를 직접 입력하고 Enter 를 누르면 그 페이지로 이동합니다. -->
-    <form class="page-indicator" id="pageForm" autocomplete="off">
-      <input type="text" inputmode="numeric" id="pageInput" aria-label="현재 페이지" />
-      <span class="divider">/</span>
-      <span id="pageTotal">0</span>
-    </form>
-
-    <button type="button" class="ctrl-btn" id="btnNext" title="다음 페이지">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
-    <button type="button" class="ctrl-btn" id="btnLast" title="마지막 페이지">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l7 7-7 7"/></svg>
-    </button>
-  </footer>
-
-  <!-- =========================================================
-       목차(썸네일) 패널 : 상단 '목차' 버튼을 누르면 열립니다.
-       ========================================================= -->
-  <div class="thumbs-panel" id="thumbsPanel" hidden>
-    <div class="thumbs-head">
-      <strong>전체 페이지</strong>
-      <button type="button" class="tool-btn" id="btnThumbsClose" aria-label="닫기">
+  <div class="drawer-backdrop" id="tocBackdrop" hidden></div>
+  <aside class="toc-panel" id="tocPanel" aria-label="목차" hidden>
+    <div class="panel-head">
+      <strong>목차</strong>
+      <button type="button" class="icon-close-btn" id="btnTocClose" aria-label="목차 닫기">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <ul class="thumbs-list" id="thumbsList"></ul>
+    <ul class="toc-list" id="tocList"></ul>
+  </aside>
+
+  <!-- =========================================================
+       탐색(전체 페이지 썸네일) 모달 : 상단 '탐색' 버튼 클릭 시 열림
+       ========================================================= -->
+  <div class="modal-overlay" id="thumbsPanel" role="dialog" aria-modal="true" aria-labelledby="thumbsTitle" hidden>
+    <div class="modal-card modal-card--wide">
+      <div class="panel-head">
+        <strong id="thumbsTitle">전체 페이지 탐색</strong>
+        <button type="button" class="icon-close-btn" id="btnThumbsClose" aria-label="탐색 닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <ul class="thumbs-list" id="thumbsList"></ul>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       도움말 모달 : 상단 '도움말' 버튼 클릭 시 열림
+       ========================================================= -->
+  <div class="modal-overlay" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="modal-card modal-card--help">
+      <div class="panel-head">
+        <strong id="helpTitle">전자책 이용 안내</strong>
+        <button type="button" class="icon-close-btn" id="btnHelpClose" aria-label="도움말 닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="help-body">
+        <section class="help-section">
+          <h3>마우스 · 터치 조작</h3>
+          <ul>
+            <li><strong>페이지 넘기기</strong> : 책 좌우 화살표 클릭, 페이지 모서리 클릭 또는 드래그(스와이프)</li>
+            <li><strong>챕터 바로가기</strong> : 책 오른쪽 파스텔 인덱스 탭 또는 본문 목차 항목 클릭</li>
+            <li><strong>확대 / 이동</strong> : 상단 <em>확대</em> 버튼 클릭 후 마우스 드래그로 화면 이동</li>
+          </ul>
+        </section>
+        <section class="help-section">
+          <h3>키보드 단축키</h3>
+          <div class="shortcut-grid">
+            <div><kbd>←</kbd> <kbd>PageUp</kbd><span>이전 페이지</span></div>
+            <div><kbd>→</kbd> <kbd>PageDown</kbd><span>다음 페이지</span></div>
+            <div><kbd>Home</kbd><span>첫 페이지</span></div>
+            <div><kbd>End</kbd><span>마지막 페이지</span></div>
+            <div><kbd>ESC</kbd><span>열린 창 닫기 / 확대 해제</span></div>
+          </div>
+        </section>
+        <section class="help-section">
+          <h3>상단 툴바 기능</h3>
+          <ul>
+            <li><strong>페이지 입력</strong> : 상단 중앙 페이지 번호 입력 후 <kbd>Enter</kbd> 로 바로 이동</li>
+            <li><strong>목차 / 탐색</strong> : 챕터별 이동 패널 및 전체 페이지 썸네일 한눈에 보기</li>
+            <li><strong>자동넘김</strong> : 3초 간격 자동 페이지 넘김 시작 및 일시정지</li>
+          </ul>
+        </section>
+      </div>
+    </div>
   </div>
 
   <!-- 좌표 찾기 모드에서만 보이는 좌표 표시창 (script.js 의 DEBUG_HOTSPOTS 참고) -->
