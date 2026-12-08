@@ -459,6 +459,61 @@ button {
   outline: none;
 }
 
+/* ---------------- 페이지 내 QR코드 클릭 링크 오버레이 ---------------- */
+.qr-hotspot {
+  position: absolute;             /* top/left/width/height 는 script.js 에서 % 로 지정 */
+  z-index: 6;
+  display: block;
+  border-radius: 6px;
+  cursor: pointer;
+  background: rgba(37, 99, 235, 0.03);
+  box-shadow: 0 0 0 1.5px rgba(37, 99, 235, 0.2);
+  text-decoration: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.qr-hotspot:hover,
+.qr-hotspot:focus-visible {
+  background: rgba(37, 99, 235, 0.14);
+  box-shadow:
+    0 0 0 2.5px rgba(37, 99, 235, 0.85),
+    0 6px 16px rgba(37, 99, 235, 0.24);
+  transform: scale(1.03);
+  outline: none;
+}
+
+/* 호버/포커스 시 오른쪽 끝에서 잘리지 않도록 우측 정렬 말풍선 툴팁 표시 */
+.qr-hotspot::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 7px);
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.qr-hotspot:hover::before,
+.qr-hotspot:focus-visible::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.debug .qr-hotspot {
+  background: rgba(16, 185, 129, 0.22);
+  outline: 2px dashed #059669;
+}
+
 /* 좌표 찾기 모드(DEBUG_HOTSPOTS = true)일 때 클릭 영역을 빨간 점선으로 보여줌 */
 .debug .hotspot {
   background: rgba(255, 0, 0, 0.15);
