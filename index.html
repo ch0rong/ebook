@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 모바일에서 확대/축소로 화면이 흔들리지 않도록 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- ✏️ 브라우저 탭에 보이는 제목입니다. 원하는 이름으로 바꾸세요. -->
+  <title>2026 청년방송국 활동집</title>
+
+  <!-- 우리가 만든 디자인 파일 (글씨체 'G마켓 산스' 설정도 이 안에 있음) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       상단 바 : 책 제목 + 오른쪽 기능 버튼(목차, 전체화면)
+       ========================================================= -->
+  <header class="topbar">
+    <!-- ✏️ 화면 왼쪽 위에 보이는 책 제목입니다. -->
+    <h1 class="book-title">2026 청년방송국 활동집</h1>
+
+    <div class="topbar-tools">
+      <button type="button" class="tool-btn" id="btnThumbs" title="목차(전체 페이지 보기)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+        <span>목차</span>
+      </button>
+      <button type="button" class="tool-btn" id="btnFullscreen" title="전체화면">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <span>전체화면</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       가운데 : 책이 표시되는 영역
+       (페이지는 script.js 가 자동으로 만들어 넣습니다. 여기서 직접 수정할 필요 없음!)
+       ========================================================= -->
+  <main class="stage" id="stage">
+    <!-- 왼쪽 큰 화살표 (이전 페이지) -->
+    <button type="button" class="side-arrow side-arrow--prev" id="sidePrev" aria-label="이전 페이지">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+    </button>
+
+    <!-- 책이 그려지는 곳 -->
+    <div class="book-holder">
+      <div id="book"></div>
+    </div>
+
+    <!-- 오른쪽 큰 화살표 (다음 페이지) -->
+    <button type="button" class="side-arrow side-arrow--next" id="sideNext" aria-label="다음 페이지">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+    </button>
+
+    <!-- 이미지 불러오는 동안 보이는 로딩 표시 -->
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <p>책을 불러오는 중입니다…</p>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       하단 컨트롤러 : 처음 / 이전 / 페이지번호 / 다음 / 마지막
+       ========================================================= -->
+  <footer class="controller">
+    <button type="button" class="ctrl-btn" id="btnFirst" title="처음 페이지">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-7 7 7 7"/></svg>
+    </button>
+    <button type="button" class="ctrl-btn" id="btnPrev" title="이전 페이지">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+
+    <!-- 페이지 번호 표시. 숫자를 직접 입력하고 Enter 를 누르면 그 페이지로 이동합니다. -->
+    <form class="page-indicator" id="pageForm" autocomplete="off">
+      <input type="text" inputmode="numeric" id="pageInput" aria-label="현재 페이지" />
+      <span class="divider">/</span>
+      <span id="pageTotal">0</span>
+    </form>
+
+    <button type="button" class="ctrl-btn" id="btnNext" title="다음 페이지">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button type="button" class="ctrl-btn" id="btnLast" title="마지막 페이지">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l7 7-7 7"/></svg>
+    </button>
+  </footer>
+
+  <!-- =========================================================
+       목차(썸네일) 패널 : 상단 '목차' 버튼을 누르면 열립니다.
+       ========================================================= -->
+  <div class="thumbs-panel" id="thumbsPanel" hidden>
+    <div class="thumbs-head">
+      <strong>전체 페이지</strong>
+      <button type="button" class="tool-btn" id="btnThumbsClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="thumbs-list" id="thumbsList"></ul>
+  </div>
+
+  <!-- 좌표 찾기 모드에서만 보이는 좌표 표시창 (script.js 의 DEBUG_HOTSPOTS 참고) -->
+  <div class="coord-badge" id="coordBadge" hidden></div>
+
+  <!-- 책장 넘김 라이브러리 (StPageFlip). jQuery 가 필요 없고 터치/드래그를 모두 지원합니다. -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <!-- 우리가 만든 동작 파일 -->
+  <script src="script.js"></script>
+</body>
+</html>

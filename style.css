@@ -1,0 +1,395 @@
+/* =============================================================
+   전자책 뷰어 디자인 파일 (style.css)
+   - 색상을 바꾸고 싶다면 아래 :root 의 값만 고치면 전체에 적용됩니다.
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   ✏️ 글씨체 : G마켓 산스 (출처: 눈누 https://noonnu.cc/font_page/366)
+   - 다른 글씨체로 바꾸려면 눈누에서 마음에 드는 글꼴의 "웹폰트로 사용" 코드를 복사해
+     아래 @font-face 3개를 지우고 붙여넣은 뒤,
+     body 의 font-family 첫 번째 이름을 그 글꼴 이름으로 바꾸세요.
+   ------------------------------------------------------------- */
+@font-face {
+  font-family: 'GMarketSans';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GMarketSans';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GMarketSans';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* ✏️ 배경색 (가운데 밝고 바깥쪽으로 어두워지는 회색 조명 느낌) */
+  --bg-center: #5a5d63;
+  --bg-edge:   #2b2d31;
+
+  /* ✏️ 상단 바 / 하단 컨트롤러 색 */
+  --bar-bg:    rgba(20, 21, 24, 0.92);
+  --bar-text:  #e9eaec;
+  --bar-muted: #9a9ca3;
+
+  /* ✏️ 강조색 (현재 페이지 번호, 버튼 hover 등) */
+  --accent:    #ffb400;
+
+  --topbar-h:     52px;
+  --controller-h: 60px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;               /* 화면 스크롤 없이 책만 보이게 */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;                 /* 모바일 주소창 높이 변화 대응 */
+  font-family: 'GMarketSans', -apple-system, "Malgun Gothic", sans-serif;
+  font-weight: 500;
+  color: var(--bar-text);
+  background: radial-gradient(ellipse at center, var(--bg-center) 0%, var(--bg-edge) 75%);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ---------------- 상단 바 ---------------- */
+.topbar {
+  flex: 0 0 var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--bar-bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+}
+
+.book-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-tools { display: flex; gap: 4px; }
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--bar-text);
+  transition: background 0.2s, color 0.2s;
+}
+.tool-btn svg { width: 18px; height: 18px; }
+.tool-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--accent); }
+
+/* ---------------- 책 영역 ---------------- */
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 72px;             /* 좌우 여백 = 큰 화살표 자리 */
+}
+
+.book-holder {
+  width: 100%;
+  height: 100%;
+  /* 표지를 열고 닫을 때 책이 가운데 ↔ 펼침 위치로 부드럽게 이동 (script.js 4-1 참고) */
+  transition: transform 0.6s ease;
+}
+
+#book {
+  width: 100%;
+  height: 100%;
+}
+
+/* 라이브러리가 만드는 내부 박스가 영역 높이를 꽉 채우도록 */
+#book .stf__wrapper { height: 100%; }
+
+/* 한 장(페이지)의 모양 */
+.page {
+  background: #fff;
+  overflow: hidden;
+}
+
+.page-inner {
+  position: relative;             /* ← 목차 클릭 영역(absolute)의 기준점 */
+  width: 100%;
+  height: 100%;
+}
+
+.page-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;           /* 이미지 끌기(드래그) 방지 */
+  -webkit-user-drag: none;
+}
+
+/* 책 가운데 접히는 부분 그림자 (입체감) */
+.page.--left .page-inner::after,
+.page.--right .page-inner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6%;
+  pointer-events: none;
+}
+.page.--left  .page-inner::after { right: 0; background: linear-gradient(to left,  rgba(0,0,0,0.18), transparent); }
+.page.--right .page-inner::after { left: 0;  background: linear-gradient(to right, rgba(0,0,0,0.18), transparent); }
+
+/* ---------------- 목차 클릭 영역 (투명 버튼) ---------------- */
+.hotspot {
+  position: absolute;             /* top/left/width/height 는 script.js 에서 % 로 지정 */
+  z-index: 5;
+  padding: 0;
+  border-radius: 4px;
+  background: transparent;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+/* 마우스를 올리면 살짝 노랗게 표시되어 클릭할 수 있다는 걸 알려줌 */
+.hotspot:hover,
+.hotspot:focus-visible {
+  background: rgba(255, 180, 0, 0.18);
+  box-shadow: 0 0 0 2px rgba(255, 180, 0, 0.7);
+  outline: none;
+}
+
+/* 좌표 찾기 모드(DEBUG_HOTSPOTS = true)일 때 클릭 영역을 빨간 점선으로 보여줌 */
+.debug .hotspot {
+  background: rgba(255, 0, 0, 0.15);
+  outline: 2px dashed #e53935;
+}
+.debug .hotspot::after {
+  content: attr(data-label) " → " attr(data-target) "p";
+  position: absolute;
+  left: 0;
+  top: 100%;
+  padding: 1px 4px;
+  font-size: 11px;
+  color: #fff;
+  background: #e53935;
+  white-space: nowrap;
+}
+
+/* ---------------- 좌우 큰 화살표 ---------------- */
+.side-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  transition: background 0.2s, opacity 0.2s, transform 0.2s;
+}
+.side-arrow svg { width: 28px; height: 28px; }
+.side-arrow:hover { background: rgba(0, 0, 0, 0.6); transform: scale(1.06); }
+.side-arrow--prev { left: 12px; }
+.side-arrow--next { right: 12px; }
+.side-arrow[disabled] { opacity: 0; pointer-events: none; }
+
+/* ---------------- 하단 컨트롤러 ---------------- */
+.controller {
+  flex: 0 0 var(--controller-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bar-bg);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+}
+
+.ctrl-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: background 0.2s, color 0.2s;
+}
+.ctrl-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--accent); }
+.ctrl-btn[disabled] { opacity: 0.3; pointer-events: none; }
+
+.page-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 10px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.page-indicator input {
+  width: 58px;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  text-align: right;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent);
+  background: transparent;
+}
+.page-indicator input:focus { outline: none; border-bottom-color: var(--accent); text-align: center; }
+.page-indicator .divider,
+#pageTotal { color: var(--bar-muted); }
+
+/* ---------------- 목차(썸네일) 패널 ---------------- */
+.thumbs-panel {
+  position: fixed;
+  inset: var(--topbar-h) 0 var(--controller-h) 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 16, 18, 0.95);
+}
+.thumbs-panel[hidden] { display: none; }
+
+.thumbs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.thumbs-list {
+  flex: 1;
+  margin: 0;
+  padding: 20px 16px;
+  list-style: none;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 18px;
+}
+
+.thumbs-list button {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  color: var(--bar-muted);
+}
+.thumbs-list img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1434 / 2024;
+  object-fit: cover;
+  margin-bottom: 6px;
+  border: 2px solid transparent;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.thumbs-list button:hover img { transform: translateY(-3px); }
+.thumbs-list button.is-current img { border-color: var(--accent); }
+.thumbs-list button.is-current { color: var(--accent); font-weight: 700; }
+
+/* ---------------- 로딩 표시 ---------------- */
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--bar-muted);
+  transition: opacity 0.4s;
+}
+.loader.is-hidden { opacity: 0; pointer-events: none; }
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------------- 좌표 찾기 표시창 ---------------- */
+.coord-badge {
+  position: fixed;
+  left: 12px;
+  bottom: calc(var(--controller-h) + 12px);
+  z-index: 30;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font: 13px/1.4 Consolas, monospace;
+  color: #fff;
+  background: #e53935;
+  pointer-events: none;
+}
+
+/* ---------------- 모바일 화면 ---------------- */
+@media (max-width: 768px) {
+  :root {
+    --topbar-h: 46px;
+    --controller-h: 56px;
+  }
+  .book-title { font-size: 14px; }
+  .tool-btn span { display: none; }          /* 버튼 글자는 숨기고 아이콘만 */
+  .stage { padding: 12px 8px; }
+  .side-arrow { width: 40px; height: 40px; margin-top: -20px; background: rgba(0, 0, 0, 0.25); }
+  .side-arrow svg { width: 22px; height: 22px; }
+  .side-arrow--prev { left: 4px; }
+  .side-arrow--next { right: 4px; }
+  .controller { gap: 2px; }
+  .page-indicator { margin: 0 4px; }
+}
