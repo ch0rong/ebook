@@ -312,12 +312,21 @@ button {
 }
 
 .page-inner {
-  position: relative;             /* ← 목차 클릭 영역(absolute)의 기준점 */
+  position: relative;
   width: 100%;
   height: 100%;
 }
 
-.page-inner img {
+/* 실제 페이지 이미지(<img>)의 렌더링 영역과 정확히 일치하는 오버레이 기준 컨테이너 */
+.page-frame {
+  position: absolute;             /* ← 목차·QR 클릭 영역(absolute)의 실제 기준점 */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page-frame img {
   display: block;
   width: 100%;
   height: 100%;

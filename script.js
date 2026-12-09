@@ -140,41 +140,41 @@ const TOC_MENU = [
    ============================================================= */
 const QR_LINKS = [
   // 12페이지 (김나윤 - 나의 베스트 원고 BEST 1, 2)
-  { page: 12, label: '만원의 행복은 가능할까?', url: 'https://blog.naver.com/gj-youth/224319708958', left: 77.1, top: 45.0, width: 10.2, height: 8.8 },
-  { page: 12, label: '바쁜 일상을 정리하는 방법', url: 'https://blog.naver.com/gj-youth/224449916167', left: 77.2, top: 83.9, width: 10.0, height: 8.7 },
+  { page: 12, label: '만원의 행복은 가능할까?', url: 'https://blog.naver.com/gj-youth/224319708958', left: 77.10, top: 45.02, width: 10.16, height: 8.74 },
+  { page: 12, label: '바쁜 일상을 정리하는 방법', url: 'https://blog.naver.com/gj-youth/224449916167', left: 77.10, top: 83.85, width: 10.16, height: 8.74 },
 
   // 13페이지 (김나윤 - BEST 3)
-  { page: 13, label: '오늘 뭐 먹지?', url: 'https://blog.naver.com/gj-youth/224385707347', left: 77.6, top: 46.8, width: 10.1, height: 8.7 },
+  { page: 13, label: '오늘 뭐 먹지?', url: 'https://blog.naver.com/gj-youth/224385707347', left: 77.49, top: 46.76, width: 10.17, height: 8.72 },
 
   // 17페이지 (김아랑 - 나의 베스트 원고 BEST 1, 2)
-  { page: 17, label: '청년 엄마의 쉼표, 숲속에서 나를 만난 하루', url: 'https://blog.naver.com/gj-youth/224448789962', left: 78.1, top: 45.6, width: 10.2, height: 8.9 },
-  { page: 17, label: '가족도, 청년도 머물고 싶은 공간', url: 'https://blog.naver.com/gj-youth/224289872177', left: 78.2, top: 82.5, width: 10.0, height: 8.6 },
+  { page: 17, label: '청년 엄마의 쉼표, 숲속에서 나를 만난 하루', url: 'https://blog.naver.com/gj-youth/224448789962', left: 78.09, top: 45.65, width: 10.17, height: 8.74 },
+  { page: 17, label: '가족도, 청년도 머물고 싶은 공간', url: 'https://blog.naver.com/gj-youth/224289872177', left: 78.09, top: 82.46, width: 10.17, height: 8.74 },
 
   // 18페이지 (김아랑 - BEST 3, 추가 추천 주제)
-  { page: 18, label: '경기광주 폭염 대비! 지역 쉼터 가이드', url: 'https://blog.naver.com/gj-youth/224354074046', left: 75.8, top: 50.3, width: 10.1, height: 8.8 },
-  { page: 18, label: '청년 건강관리 오포건강지원센터', url: 'https://m.blog.naver.com/PostView.naver?blogId=gj-youth&logNo=224258850624&navType=by', left: 75.6, top: 60.5, width: 9.3, height: 8.0 },
+  { page: 18, label: '경기광주 폭염 대비! 지역 쉼터 가이드', url: 'https://blog.naver.com/gj-youth/224354074046', left: 75.71, top: 50.27, width: 10.17, height: 8.74 },
+  { page: 18, label: '청년 건강관리 오포건강지원센터', url: 'https://m.blog.naver.com/PostView.naver?blogId=gj-youth&logNo=224258850624&navType=by', left: 75.71, top: 60.58, width: 9.09, height: 7.83 },
 
   // 22페이지 (박희수 - 나의 베스트 원고 BEST 1, 2)
-  { page: 22, label: '광주시 청년의 친환경 도전기', url: 'https://blog.naver.com/gj-youth/224252156631', left: 77.1, top: 45.1, width: 10.0, height: 8.7 },
-  { page: 22, label: '서울 근교 글램핑 추천!', url: 'https://blog.naver.com/gj-youth/224352906974', left: 77.1, top: 80.0, width: 10.1, height: 8.8 },
+  { page: 22, label: '광주시 청년의 친환경 도전기', url: 'https://blog.naver.com/gj-youth/224252156631', left: 77.09, top: 45.04, width: 10.16, height: 8.73 },
+  { page: 22, label: '서울 근교 글램핑 추천!', url: 'https://blog.naver.com/gj-youth/224352906974', left: 77.09, top: 80.05, width: 10.16, height: 8.73 },
 
   // 23페이지 (박희수 - BEST 3)
-  { page: 23, label: '찾아가는 청년센터, 향기로운 체험으로 청년을 만나다', url: 'https://blog.naver.com/gj-youth/224395857866', left: 77.6, top: 45.2, width: 10.1, height: 8.8 },
+  { page: 23, label: '찾아가는 청년센터, 향기로운 체험으로 청년을 만나다', url: 'https://blog.naver.com/gj-youth/224395857866', left: 77.56, top: 45.23, width: 10.14, height: 8.76 },
 
   // 27페이지 (안지원 - 나의 베스트 원고 BEST 1, 2)
-  { page: 27, label: '새로 이전한 더 누림 플랫폼, 어떻게 바뀌었을까요?', url: 'https://blog.naver.com/gj-youth/224289945970', left: 78.1, top: 43.5, width: 10.0, height: 8.7 },
-  { page: 27, label: '2026 청년방송국 5기 국원을 소개합니다', url: 'https://blog.naver.com/gj-youth/224219437909', left: 78.0, top: 83.2, width: 10.1, height: 8.8 },
+  { page: 27, label: '새로 이전한 더 누림 플랫폼, 어떻게 바뀌었을까요?', url: 'https://blog.naver.com/gj-youth/224289945970', left: 77.94, top: 43.58, width: 10.15, height: 8.73 },
+  { page: 27, label: '2026 청년방송국 5기 국원을 소개합니다', url: 'https://blog.naver.com/gj-youth/224219437909', left: 77.94, top: 83.26, width: 10.15, height: 8.73 },
 
   // 28페이지 (안지원 - BEST 3, 추가 추천 주제)
-  { page: 28, label: '사라진 집중력 되찾기! 디지털 디톡스', url: 'https://blog.naver.com/gj-youth/224371457000', left: 75.9, top: 44.9, width: 10.0, height: 8.7 },
-  { page: 28, label: '청년이라면 놓쳐선 안 될 청년이음축제', url: 'https://blog.naver.com/gj-youth/224424631570', left: 76.0, top: 57.6, width: 8.9, height: 7.6 },
+  { page: 28, label: '사라진 집중력 되찾기! 디지털 디톡스', url: 'https://blog.naver.com/gj-youth/224371457000', left: 75.83, top: 44.85, width: 10.13, height: 8.72 },
+  { page: 28, label: '청년이라면 놓쳐선 안 될 청년이음축제', url: 'https://blog.naver.com/gj-youth/224424631570', left: 75.83, top: 57.47, width: 9.09, height: 7.81 },
 
   // 32페이지 (유진성 - 나의 베스트 원고 BEST 1, 2)
-  { page: 32, label: '지방은 빼고 활력은 더하고!', url: 'https://blog.naver.com/gj-youth/224312792944', left: 77.0, top: 45.3, width: 10.1, height: 8.8 },
-  { page: 32, label: 'AI 시대, 청년들은 어떻게 활용할까?', url: 'https://blog.naver.com/gj-youth/224352861647', left: 77.0, top: 83.8, width: 10.0, height: 8.7 },
+  { page: 32, label: '지방은 빼고 활력은 더하고!', url: 'https://blog.naver.com/gj-youth/224312792944', left: 76.95, top: 45.36, width: 10.13, height: 8.76 },
+  { page: 32, label: 'AI 시대, 청년들은 어떻게 활용할까?', url: 'https://blog.naver.com/gj-youth/224352861647', left: 76.95, top: 83.81, width: 10.13, height: 8.71 },
 
   // 33페이지 (유진성 - BEST 3)
-  { page: 33, label: '무더위 싹 날리는 문화 피서!', url: 'https://blog.naver.com/gj-youth/224382204220', left: 77.6, top: 46.8, width: 9.9, height: 8.5 },
+  { page: 33, label: '무더위 싹 날리는 문화 피서!', url: 'https://blog.naver.com/gj-youth/224382204220', left: 77.46, top: 46.72, width: 10.16, height: 8.72 },
 ];
 
 
@@ -209,24 +209,34 @@ function buildPages() {
     inner.className = 'page-inner';
     inner.dataset.page = pageNo;
 
+    // 실제 렌더링된 이미지(<img>) 크기·위치와 정확히 일치하는 오버레이 기준 컨테이너
+    const frame = document.createElement('div');
+    frame.className = 'page-frame';
+
     const img = document.createElement('img');
-    img.src = src;
     img.alt = pageNo + '페이지';
     img.draggable = false;
-    inner.appendChild(img);
+    img.addEventListener('load', () => syncPageFrame(inner));
+    img.src = src;
+    frame.appendChild(img);
 
     // 이 페이지에 해당하는 목차 클릭 영역을 얹기
     TOC_LINKS.filter((link) => link.page === pageNo).forEach((link) => {
-      inner.appendChild(createHotspot(link));
+      frame.appendChild(createHotspot(link));
     });
 
     // 이 페이지에 해당하는 QR코드 외부 링크 영역을 얹기
     QR_LINKS.filter((qr) => qr.page === pageNo).forEach((qr) => {
-      inner.appendChild(createQrHotspot(qr));
+      frame.appendChild(createQrHotspot(qr));
     });
 
+    inner.appendChild(frame);
     page.appendChild(inner);
     bookEl.appendChild(page);
+
+    if (img.complete && img.naturalWidth > 0) {
+      syncPageFrame(inner);
+    }
   });
 
   if (DEBUG_HOTSPOTS) {
@@ -277,6 +287,69 @@ function createQrHotspot(qr) {
   });
 
   return link;
+}
+
+
+/* ---------- 1-1. 실제 페이지 이미지 렌더링 크기에 오버레이 기준 컨테이너(.page-frame) 동기화 ---------- */
+function syncPageFrame(inner, fallbackBounds) {
+  if (!inner) return;
+  const frame = inner.querySelector('.page-frame');
+  const img = frame && frame.querySelector('img');
+  if (!frame || !img) return;
+
+  const nw = img.naturalWidth;
+  const nh = img.naturalHeight;
+  if (!nw || !nh) return;
+
+  let cw = inner.clientWidth;
+  let ch = inner.clientHeight;
+  if ((!cw || !ch) && fallbackBounds && fallbackBounds.pageWidth && fallbackBounds.height) {
+    cw = fallbackBounds.pageWidth;
+    ch = fallbackBounds.height;
+  }
+  if ((!cw || !ch) && pageFlip && typeof pageFlip.getBoundsRect === 'function') {
+    const b = pageFlip.getBoundsRect();
+    if (b && b.pageWidth && b.height) {
+      cw = b.pageWidth;
+      ch = b.height;
+    }
+  }
+  if (!cw || !ch) {
+    cw = PAGE_WIDTH;
+    ch = PAGE_HEIGHT;
+  }
+
+  const containerRatio = cw / ch;
+  const imageRatio = nw / nh;
+
+  let widthPct = 100;
+  let heightPct = 100;
+  let leftPct = 0;
+  let topPct = 0;
+
+  if (imageRatio < containerRatio) {
+    // 이미지가 페이지 박스보다 세로로 더 길 때: 높이 100% 기준, 좌우 여백만큼 중앙 정렬
+    widthPct = (imageRatio / containerRatio) * 100;
+    leftPct = (100 - widthPct) / 2;
+  } else if (imageRatio > containerRatio) {
+    // 이미지가 페이지 박스보다 가로로 더 넓을 때: 너비 100% 기준, 상하 여백만큼 중앙 정렬
+    heightPct = (containerRatio / imageRatio) * 100;
+    topPct = (100 - heightPct) / 2;
+  }
+
+  frame.style.left   = leftPct.toFixed(4) + '%';
+  frame.style.top    = topPct.toFixed(4) + '%';
+  frame.style.width  = widthPct.toFixed(4) + '%';
+  frame.style.height = heightPct.toFixed(4) + '%';
+}
+
+function syncAllPageFrames() {
+  const bounds = pageFlip && typeof pageFlip.getBoundsRect === 'function'
+    ? pageFlip.getBoundsRect()
+    : null;
+  bookEl.querySelectorAll('.page-inner').forEach((inner) => {
+    syncPageFrame(inner, bounds);
+  });
 }
 
 
@@ -335,6 +408,7 @@ function initFlipbook() {
   pageFlip.on('changeState', (e) => {
     isTurning = e.data === 'user_fold' || e.data === 'flipping';
     updateCoverShift();
+    syncAllPageFrames();
   });
 
   const scheduleSync = () => {
@@ -455,6 +529,7 @@ function updateCoverShift() {
 
 function syncBookDecorations() {
   if (!pageFlip) return;
+  syncAllPageFrames();
   const holder = document.querySelector('.book-holder');
   const bounds = pageFlip.getBoundsRect();
   if (!holder || !bounds || !bounds.width || !bounds.height) return;
@@ -948,10 +1023,11 @@ function enableCoordinateFinder() {
   bookEl.addEventListener('mousemove', (e) => {
     const inner = e.target.closest('.page-inner');
     if (!inner) return;
-    const rect = inner.getBoundingClientRect();
+    const frame = inner.querySelector('.page-frame') || inner;
+    const rect = frame.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
-    badge.textContent = `${inner.dataset.page}페이지  left: ${x.toFixed(1)}  top: ${y.toFixed(1)}`;
+    badge.textContent = `${inner.dataset.page}페이지  left: ${x.toFixed(2)}  top: ${y.toFixed(2)}`;
   });
 }
 
